@@ -1,0 +1,12 @@
+{
+  "title": "Plandalf",
+  "author": "Plandalf",
+  "key": "cama_plandalf",
+  "descr": "Add a Buy button, an inline Checkout or a Deadline timer.",
+  "helpers": ["Plugins::CamaPlandalf::MainHelper"],
+  "hooks": {
+    "app_before_load": ["plandalf_register"],
+    "front_before_load": ["plandalf_sitewide"],
+    "plugin_options": ["plandalf_options"]
+  }
+}

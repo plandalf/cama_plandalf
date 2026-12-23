@@ -1,0 +1,23 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h3>Plandalf</h3></div>
+  <%= form_tag admin_plugins_cama_plandalf_settings_path, class: 'panel-body form-horizontal' do %>
+    <div class="form-group">
+      <%= label_tag :host, 'Plandalf host', class: 'col-sm-3 control-label' %>
+      <div class="col-sm-9">
+        <%= text_field_tag :host, @host, class: 'form-control' %>
+        <p class="help-block">Deadline timers need your shop's own Plandalf host.</p>
+      </div>
+    </div>
+    <div class="form-group">
+      <%= label_tag :mode, 'Default mode', class: 'col-sm-3 control-label' %>
+      <div class="col-sm-9">
+        <%= select_tag :mode, options_for_select([['Live','live'], ['Test','test']], @mode), class: 'form-control' %>
+        <p class="help-block">Add your site's address in Plandalf under Settings &gt; Advanced &gt; Test domains and connect a Stripe test account. Without both the checkout is live even when you choose Test.</p>
+      </div>
+    </div>
+    <div class="col-sm-offset-3 col-sm-9">
+      <label><%= check_box_tag :every, '1', @every %> Load on every page</label>
+      <%= submit_tag 'Save', class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+</div>
